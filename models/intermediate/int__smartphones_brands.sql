@@ -1,7 +1,7 @@
 {{
     config(
         materialized = 'table',
-        scheme = 'smartphones',
+        schema = 'smartphones',
         unique_key = 'brand_name',
         indexes = [{'columns': ['brand_name'], 'type': 'btree'}]        
     )
