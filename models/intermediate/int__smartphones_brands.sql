@@ -3,7 +3,7 @@
         materialized = 'table',
         scheme = 'smartphones',
         unique_key = 'brand_name',
-        indexes = [{'columns': [brand_name], 'type': 'btree'}]        
+        indexes = [{'columns': ['brand_name'], 'type': 'btree'}]        
     )
 }}
 
