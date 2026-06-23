@@ -1,0 +1,102 @@
+version: 2
+
+sources:
+  - name: kaggle
+    description: "Исходные данные csv"
+    schema: public
+    loaded_at_field: _dbt_loaded_at
+
+    tables:
+      - name: smartphone_cleaned_v5
+        description: "Каталог характеристик и цен смартфонов"
+        identifier: smartphone_cleaned_v5
+      
+        columns:
+          - name: brand_name
+            description: "Название бренда смартфона"
+            tests:
+              - not_null
+
+          - name: model
+            description: "Название модели смартфона"
+            tests:
+              - not_null
+
+          - name: price
+            description: "Цена смартфона"
+            tests:
+              - dbt_expectations.expect_column_values_to_be_between:
+                  arguments:
+                    min_value: 0
+                    max_value: 1000000
+
+          - name: rating
+            description: "Рейтинг смартфона"
+            tests:
+              - dbt_expectations.expect_column_values_to_be_between:
+                  arguments:
+                    min_value: 0
+                    max_value: 100
+
+          - name: has_5g
+            description: "Флаг поддержки сетей 5G"
+
+          - name: has_nfc
+            description: "Флаг наличия модуля NFC"
+
+          - name: has_ir_blaster
+            description: "Флаг наличия ИК-порта (Инфракрасного порта)"
+
+          - name: processor_brand
+            description: "Производитель процессора (например, Snapdragon, MediaTek)"
+
+          - name: num_cores
+            description: "Количество ядер процессора"
+
+          - name: processor_speed
+            description: "Тактовая частота процессора в ГГц"
+
+          - name: battery_capacity
+            description: "Емкость аккумулятора в мАч"
+
+          - name: fast_charging_available
+            description: "Флаг доступности быстрой зарядки (1 — есть, 0 — нет)"
+
+          - name: fast_charging
+            description: "Мощность быстрой зарядки в Ваттах"
+
+          - name: ram_capacity
+            description: "Объем оперативной памяти (RAM) в ГБ"
+
+          - name: internal_memory
+            description: "Объем встроенной памяти (ROM) в ГБ"
+
+          - name: screen_size
+            description: "Диагональ экрана в дюймах"
+
+          - name: refresh_rate
+            description: "Частота обновления экрана в Гц"
+
+          - name: resolution
+            description: "Разрешение экрана в пикселях (текстовый формат)"
+
+          - name: num_rear_cameras
+            description: "Количество основных (задних) камер"
+
+          - name: num_front_cameras
+            description: "Количество фронтальных камер"
+
+          - name: os
+            description: "Операционная система (например, Android, iOS)"
+
+          - name: primary_camera_rear
+            description: "Разрешение главного модуля основной камеры в Мп"
+
+          - name: primary_camera_front
+            description: "Разрешение главного модуля фронтальной камеры в Мп"
+
+          - name: extended_memory_available
+            description: "Флаг возможности расширения памяти картой памяти"
+
+          - name: extended_upto
+            description: "Максимальный поддерживаемый объем карты памяти в ГБ"        
