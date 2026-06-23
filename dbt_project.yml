@@ -31,6 +31,36 @@ clean-targets:         # directories to be removed by `dbt clean`
 # files using the `{{ config(...) }}` macro.
 models:
   hw1:
-    # Config indicated by + and applies to all files under models/example/
-    example:
+    staging:
       +materialized: view
+
+
+seeds:
+  hw1: # Должно совпадать с именем вашего проекта (name в dbt_project.yml)
+    smartphone_cleaned_v5:
+      +column_types:
+        brand_name: text
+        model: text
+        price: integer
+        rating: numeric
+        has_5g: boolean
+        has_nfc: boolean
+        has_ir_blaster: boolean
+        processor_brand: text
+        num_cores: numeric
+        processor_speed: numeric
+        battery_capacity: numeric
+        fast_charging_available: integer
+        fast_charging: numeric
+        ram_capacity: numeric
+        internal_memory: numeric
+        screen_size: numeric
+        refresh_rate: integer
+        resolution: text
+        num_rear_cameras: integer
+        num_front_cameras: numeric
+        os: text
+        primary_camera_rear: numeric
+        primary_camera_front: numeric
+        extended_memory_available: integer
+        extended_upto: numeric
